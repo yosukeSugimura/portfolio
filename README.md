@@ -1,6 +1,6 @@
 # Yosuke Sugimura | Quality Architect / SET
 
-**品質を、確認するものから設計するものへ。**
+**ソフトウェアを作る。その品質を支える仕組みも作る。**
 
 [![Portfolio](https://img.shields.io/badge/Portfolio-Visit%20Website-176451?style=for-the-badge)](https://yosukesugimura.github.io/portfolio/)
 
@@ -12,7 +12,7 @@
 
 このポートフォリオでは、技術や実績だけでなく、経験を通じて何に気づき、どのような判断を重ねて現在の設計思想に至ったのかを紹介しています。
 
-## Career & Thinking
+## 経験と思考の変遷
 
 | 経験 | 取り組み | 視点の変化 |
 | --- | --- | --- |
@@ -21,14 +21,14 @@
 | Mico | Evidence収集・TestRail連携・認証基盤 | 失敗の検知から原因調査・修復へつなげる |
 | wevnal | Integration CI・Quality Gate・Failure Path | 保証の仕組みと判定自体の信頼性を設計する |
 
-## Engineering Philosophy
+## 品質設計の考え方
 
 - **Risk & Contract** — 守るべき振る舞いと失敗条件を明確にする。
 - **Test Strategy** — Static / Unit / Integration / E2Eから適切な保証レイヤーを選ぶ。
 - **Evidence & Recovery** — 失敗の検知から調査・修復・再検証までを設計する。
 - **Developer Experience** — 開発者自身が継続的に品質を維持できる仕組みを作る。
 
-## Portfolio Contents
+## 掲載内容
 
 - 経歴と思考の変遷
 - ClipLine / Mico / wevnalでの実践事例
