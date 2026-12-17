@@ -43,7 +43,20 @@
 - CIの合否判定とFailure Pathのインタラクティブな解説
 - 現在の品質設計思想と技術発信
 
-## 公開コード
+## 公開プロジェクト — Quality Architecture Lab
+
+[Quality Architecture Lab](https://github.com/yosukeSugimura/quality-architecture-lab) は、架空のマルチテナントAPIを題材に Risk → Contract → Guarantee → Test Strategy → Evidence → Quality Gate → Merge Contract を実装・検証した個人プロジェクトです。勤務先のコード・仕様・データは使用せず、生成AIとの協働を通じて設計・実装・検証を行いました。
+
+- 必須141項目（Static 1、Product 83、Safety 11、Gate 46）、全9 Job成功。最終PRの9 Artifactを独立照合済み。
+- 既存保証を適切なTest Layerへ配置し、実DBは隔離・所有確認・Cleanupを徹底。
+- 全Job成功でもEvidence欠落ならFAIL。古いRevision、未検証、取消、失敗を通さないMerge Contractを実GitHubで検証。
+- GitHub Rulesetによる最新Revisionの必須Check、PR経由、bypassなしの制御を適用。
+
+[最終CI](https://github.com/yosukeSugimura/quality-architecture-lab/actions/runs/50060349323) · [Merge Contract](https://github.com/yosukeSugimura/quality-architecture-lab/blob/7c826c67e763b443323aa57a73314b2ed62d8d38/docs/phase4-d.md) · [Quality Audit](https://github.com/yosukeSugimura/quality-architecture-lab/blob/7c826c67e763b443323aa57a73314b2ed62d8d38/docs/quality-audit.md)
+
+本番運用・負荷・UI・悪意あるPRによる検証基盤改ざんへの完全な真正性保証はScope外です。
+
+## 公開コード — 最小サンプル
 
 [Quality Gateの独立サンプル](examples/) — 必須結果の欠落・失敗・重複などを判定する純粋関数と10ケースの検証例。勤務先のコードや内部仕様は含みません。
 
