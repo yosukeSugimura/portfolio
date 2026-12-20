@@ -47,13 +47,13 @@
 
 [Quality Architecture Lab](https://github.com/yosukeSugimura/quality-architecture-lab) は、架空のマルチテナントAPIを題材に Risk → Contract → Guarantee → Test Strategy → Evidence → Quality Gate → Merge Contract → Observability を実装・検証した個人プロジェクトです。勤務先のコード・仕様・データは使用せず、生成AIとの協働を通じて設計・実装・検証を行いました。
 
-- 必須170項目（Static 1、Product 83、Safety 11、Gate 46、Reporting 29）、全11 Job成功。Phase 4時点の141項目は維持。
+- 必須172項目（Static 1、Product 83、Safety 11、Gate 46、Reporting 31）、全11 Job成功。Phase 4時点の141項目は維持。
 - 既存保証を適切なTest Layerへ配置し、実DBは隔離・所有確認・Cleanupを徹底。
 - 全Job成功でもEvidence欠落ならFAIL。古いRevision、未検証、取消、失敗を通さないMerge Contractを実GitHubで検証。
 - GitHub Rulesetによる最新Revisionの必須Check、PR経由、bypassなしの制御を適用。
-- Quality Gateの判定を正本に、Job・Evidence・Guaranteeの状態を区別して表示するReport（Step Summary・HTML Dashboard）。GitHub ActionsのSummaryだけで日常の確認と失敗時の初期調査を始められる。失敗時は最初に調べる場所と、Evidenceから言える因果だけを示す。
+- Quality Gateの判定を正本に、Job・Evidence・Guaranteeの状態を区別して表示するReport（Step Summary・HTML Dashboard）。GitHub ActionsのSummaryだけで日常の確認と失敗時の初期調査を始められる。AI向けには、仕様の参照先・失敗した責務・再検証の方法をまとめた構造化Evidence（ai-context.json）を同じReportから出す。失敗時は最初に調べる場所と、Evidenceから言える因果だけを示す。
 
-[最終CI](https://github.com/yosukeSugimura/quality-architecture-lab/actions/runs/50628796939) · [Quality Observability](https://github.com/yosukeSugimura/quality-architecture-lab/blob/c6d505d2335a63736c4e46963cb8af6efe96133c/docs/phase5.md) · [Merge Contract](https://github.com/yosukeSugimura/quality-architecture-lab/blob/7c826c67e763b443323aa57a73314b2ed62d8d38/docs/phase4-d.md) · [Quality Audit](https://github.com/yosukeSugimura/quality-architecture-lab/blob/7c826c67e763b443323aa57a73314b2ed62d8d38/docs/quality-audit.md)
+[最終CI](https://github.com/yosukeSugimura/quality-architecture-lab/actions/runs/50656297541) · [Quality Observability](https://github.com/yosukeSugimura/quality-architecture-lab/blob/main/docs/phase5.md) · [Merge Contract](https://github.com/yosukeSugimura/quality-architecture-lab/blob/7c826c67e763b443323aa57a73314b2ed62d8d38/docs/phase4-d.md) · [Quality Audit](https://github.com/yosukeSugimura/quality-architecture-lab/blob/7c826c67e763b443323aa57a73314b2ed62d8d38/docs/quality-audit.md)
 
 ### Quality Dashboard（Snapshot）
 
@@ -72,7 +72,7 @@
 ```text
 portfolio/
 ├── index.html
-├── quality-dashboard/   # LabのSnapshotから生成したDashboard（4ページ）
+├── quality-dashboard/   # LabのSnapshotから生成したDashboard（4ページ）とSummaryの表示例
 ├── examples/
 │   ├── quality-gate.mjs
 │   └── README.md
