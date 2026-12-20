@@ -45,16 +45,21 @@
 
 ## 公開プロジェクト — Quality Architecture Lab
 
-[Quality Architecture Lab](https://github.com/yosukeSugimura/quality-architecture-lab) は、架空のマルチテナントAPIを題材に Risk → Contract → Guarantee → Test Strategy → Evidence → Quality Gate → Merge Contract を実装・検証した個人プロジェクトです。勤務先のコード・仕様・データは使用せず、生成AIとの協働を通じて設計・実装・検証を行いました。
+[Quality Architecture Lab](https://github.com/yosukeSugimura/quality-architecture-lab) は、架空のマルチテナントAPIを題材に Risk → Contract → Guarantee → Test Strategy → Evidence → Quality Gate → Merge Contract → Observability を実装・検証した個人プロジェクトです。勤務先のコード・仕様・データは使用せず、生成AIとの協働を通じて設計・実装・検証を行いました。
 
-- 必須141項目（Static 1、Product 83、Safety 11、Gate 46）、全9 Job成功。最終PRの9 Artifactを独立照合済み。
+- 必須167項目（Static 1、Product 83、Safety 11、Gate 46、Reporting 26）、全11 Job成功。Phase 4時点の141項目は維持。
 - 既存保証を適切なTest Layerへ配置し、実DBは隔離・所有確認・Cleanupを徹底。
 - 全Job成功でもEvidence欠落ならFAIL。古いRevision、未検証、取消、失敗を通さないMerge Contractを実GitHubで検証。
 - GitHub Rulesetによる最新Revisionの必須Check、PR経由、bypassなしの制御を適用。
+- Quality Gateの判定を正本に、Job・Evidence・Guaranteeの状態を区別して表示するReport（Step Summary・HTML Dashboard）。失敗時は最初に調べる場所と、Evidenceから言える因果だけを示す。
 
-[最終CI](https://github.com/yosukeSugimura/quality-architecture-lab/actions/runs/50060349323) · [Merge Contract](https://github.com/yosukeSugimura/quality-architecture-lab/blob/7c826c67e763b443323aa57a73314b2ed62d8d38/docs/phase4-d.md) · [Quality Audit](https://github.com/yosukeSugimura/quality-architecture-lab/blob/7c826c67e763b443323aa57a73314b2ed62d8d38/docs/quality-audit.md)
+[最終CI](https://github.com/yosukeSugimura/quality-architecture-lab/actions/runs/50620393074) · [Quality Observability](https://github.com/yosukeSugimura/quality-architecture-lab/blob/34d9817379cc0405f71d7e045384aedb1ff2f2cf/docs/phase5.md) · [Merge Contract](https://github.com/yosukeSugimura/quality-architecture-lab/blob/7c826c67e763b443323aa57a73314b2ed62d8d38/docs/phase4-d.md) · [Quality Audit](https://github.com/yosukeSugimura/quality-architecture-lab/blob/7c826c67e763b443323aa57a73314b2ed62d8d38/docs/quality-audit.md)
 
-本番運用・負荷・UI・悪意あるPRによる検証基盤改ざんへの完全な真正性保証はScope外です。
+### Quality Dashboard（Snapshot）
+
+[quality-dashboard/](quality-dashboard/) は、Labの実際のCI結果から再構成したSanitized Snapshotを、Labの `verification/report/snapshot.ts render` で生成した静的HTMLです。リアルタイムの状態ではありません。失敗例は検証用PRで意図的に起こしたものです。
+
+本番運用・負荷・ProductのUI・悪意あるPRによる検証基盤改ざんへの完全な真正性保証はScope外です。
 
 ## 公開コード — 最小サンプル
 
@@ -67,6 +72,7 @@
 ```text
 portfolio/
 ├── index.html
+├── quality-dashboard/   # LabのSnapshotから生成したDashboard（4ページ）
 ├── examples/
 │   ├── quality-gate.mjs
 │   └── README.md
