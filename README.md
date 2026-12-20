@@ -53,7 +53,7 @@
 - GitHub Rulesetによる最新Revisionの必須Check、PR経由、bypassなしの制御を適用。
 - Quality Gateの判定を正本に、Job・Evidence・Guaranteeの状態を区別して表示するReport（Step Summary・HTML Dashboard）。GitHub ActionsのSummaryだけで日常の確認と失敗時の初期調査を始められる。AI向けには、仕様の参照先・失敗した責務・再検証の方法をまとめた構造化Evidence（ai-context.json）を同じReportから出す。失敗時は最初に調べる場所と、Evidenceから言える因果だけを示す。
 
-[最終CI](https://github.com/yosukeSugimura/quality-architecture-lab/actions/runs/50653006030) · [Quality Observability](https://github.com/yosukeSugimura/quality-architecture-lab/blob/main/docs/phase5.md) · [Merge Contract](https://github.com/yosukeSugimura/quality-architecture-lab/blob/7c826c67e763b443323aa57a73314b2ed62d8d38/docs/phase4-d.md) · [Quality Audit](https://github.com/yosukeSugimura/quality-architecture-lab/blob/7c826c67e763b443323aa57a73314b2ed62d8d38/docs/quality-audit.md)
+[最終CI](https://github.com/yosukeSugimura/quality-architecture-lab/actions/runs/50656297541) · [Quality Observability](https://github.com/yosukeSugimura/quality-architecture-lab/blob/main/docs/phase5.md) · [Merge Contract](https://github.com/yosukeSugimura/quality-architecture-lab/blob/7c826c67e763b443323aa57a73314b2ed62d8d38/docs/phase4-d.md) · [Quality Audit](https://github.com/yosukeSugimura/quality-architecture-lab/blob/7c826c67e763b443323aa57a73314b2ed62d8d38/docs/quality-audit.md)
 
 ### Quality Dashboard（Snapshot）
 
