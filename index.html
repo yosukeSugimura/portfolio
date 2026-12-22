@@ -32,10 +32,63 @@ h1,h2,h3,h4{color:var(--navy);line-height:1.45;letter-spacing:.01em}h1{font-size
 @media(max-width:600px){header{padding:14px 18px;gap:12px}header nav{gap:12px}.hero{margin-top:16px;padding:24px 20px;border-radius:14px}.hero .lead{font-size:27px}.hero-copy{font-size:.94rem}.highlights,.pair,.principles,.case-intro,.dashboard-links,.flow,.turning-points{grid-template-columns:1fr}.highlights>div,.highlights>div:first-child,.highlights>div:last-child{padding:17px 20px}.highlights strong{font-size:33px}.highlights p{margin-top:5px}.journey,article{padding:22px 18px;margin:16px 0}.phase{margin-bottom:14px}.figure,.scope{padding:16px}.scope-outer,.scope-middle,.scope-inner,.scope-core{padding:10px}.scope small{font-size:.8rem}.flow .arr{transform:rotate(90deg);line-height:1.1}.case-stat,#quality-lab .case-intro .case-stat{border-right:0;border-bottom:1px solid #c4d9d0;padding:0 0 16px}.case-intro{gap:16px}.reflection{padding-left:14px}.journey li{padding-left:20px}.pair section,.principles section{padding:16px}.hero-actions{gap:12px}.hero-actions a:not(.primary){font-size:.85rem}.layer{grid-template-columns:5em 1fr;gap:8px}.layer em{grid-column:2}.sectionnav{padding:10px;gap:4px}.sectionnav a{font-size:.83rem}.human-ai pre,pre{padding:14px;font-size:.79rem}.question-shift{grid-template-columns:1fr}.toolkit dl div{grid-template-columns:1fr;gap:4px}.hero .role{font-size:.78rem}}
 @media print{body{background:white;font-size:11pt}header,.sectionnav,.hero-actions{display:none}.hero,.journey,article{box-shadow:none;border:0;padding:12px 0;margin:0;border-radius:0;background:white;color:var(--ink)}.hero h1,.hero .lead,.hero .role,.hero-copy p,#quality-lab .case-intro h3,#quality-lab .case-intro p,#quality-lab .case-intro .case-stat strong,#quality-lab .case-intro .case-stat small{color:var(--ink)}.hero-copy{border:0;padding:0}.highlights>div{border:1px solid var(--rule)}.lab,#quality-lab .case-intro,.scope-core,pre,.human-ai pre{background:white;color:var(--ink);border:1px solid var(--rule)}.lab h3,.lab p,.gate-review summary{color:var(--ink)}.pair section,.principles section,.figure,.scope,.case-intro{break-inside:avoid}#quality-lab{border-top:0}.figure img{max-height:440px}}
 
+
+/* Video introduction */
+.video-intro{background:#fff;border:1px solid var(--rule);border-radius:var(--radius);padding:clamp(24px,4.1vw,48px);margin:24px 0;box-shadow:0 2px 8px #172b3a05;scroll-margin-top:88px}
+.video-intro h2{margin:10px 0 12px}
+.video-intro-grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(280px,.8fr);gap:clamp(20px,3vw,36px);align-items:center}
+.video-frame{position:relative;width:100%;aspect-ratio:16/9;overflow:hidden;border:1px solid #263f4e;border-radius:12px;background:#101b2c;box-shadow:0 6px 18px #172b3a12}
+.video-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.video-copy h3{margin:8px 0 12px;color:var(--navy)}
+.video-copy p{font-size:.94rem;line-height:1.8}
+.video-meta{display:flex;flex-wrap:wrap;gap:6px 14px;margin:14px 0;color:var(--muted);font-size:.84rem}
+.video-topics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;list-style:none;padding:0;margin:18px 0}
+.video-topics li{padding:8px 10px;border:1px solid #dce8e3;border-radius:8px;background:#f1f6f4;color:var(--navy);font-size:.84rem;line-height:1.5}
+.video-actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:18px}
+.video-note{margin:12px 0 0!important;color:var(--muted);font-size:.8rem!important}
+.video-print-link{display:none}
+@media(max-width:800px){.video-intro-grid{grid-template-columns:1fr}.video-copy{max-width:760px}}
+@media(max-width:600px){.video-intro{padding:22px 18px;margin:16px 0}.video-intro-grid{gap:18px}.video-topics{grid-template-columns:1fr}.video-intro{scroll-margin-top:16px}}
+@media print{.video-intro{box-shadow:none;break-inside:avoid}.video-frame,.video-actions{display:none}.video-print-link{display:block;font-size:10pt}.video-print-link a{overflow-wrap:anywhere}}
+
 </style></head><body><header><b>杉村 陽介</b><nav aria-label="公開プロフィール"><a href="https://github.com/yosukeSugimura">GitHub</a><a href="https://qiita.com/y0us91">Qiita</a></nav></header>
-<main><section class="hero" aria-labelledby="profile-name"><div><div class="role">Quality Architect / Software Engineer in Test</div><h1 id="profile-name">杉村 陽介</h1><p class="lead">ソフトウェアを作る。<br>その品質を支える仕組みも作る。</p></div><div class="hero-copy"><p>バックエンドエンジニアとして開発を経験し、現在はQuality Architect / SETとして、開発者が継続的に品質を維持できる仕組みを設計・実装しています。</p><p>手動テストの自動化で大きな成果を得た一方、別の開発現場では、E2Eテストの実装や保守、失敗時の調査に多くの時間を使うようになりました。自動化によって仕事を減らすはずが、別の仕事を増やしている。その経験が、品質保証の仕組みそのものを見直すきっかけになりました。</p><p>現在は、必要な品質を維持しながら、不要な検証や作業を減らすことを重視しています。テストやCIは、そのための手段です。</p><div class="hero-actions"><a class="primary" href="#journey">経験と考え方を読む</a><a href="#principles">設計思想を見る</a><a href="#quality-lab">公開実装を見る</a></div></div></section>
+<main><section class="hero" aria-labelledby="profile-name"><div><div class="role">Quality Architect / Software Engineer in Test</div><h1 id="profile-name">杉村 陽介</h1><p class="lead">ソフトウェアを作る。<br>その品質を支える仕組みも作る。</p></div><div class="hero-copy"><p>バックエンドエンジニアとして開発を経験し、現在はQuality Architect / SETとして、開発者が継続的に品質を維持できる仕組みを設計・実装しています。</p><p>手動テストの自動化で大きな成果を得た一方、別の開発現場では、E2Eテストの実装や保守、失敗時の調査に多くの時間を使うようになりました。自動化によって仕事を減らすはずが、別の仕事を増やしている。その経験が、品質保証の仕組みそのものを見直すきっかけになりました。</p><p>現在は、必要な品質を維持しながら、不要な検証や作業を減らすことを重視しています。テストやCIは、そのための手段です。</p><div class="hero-actions"><a class="primary" href="#video-introduction">動画で見る</a><a href="#journey">経験と考え方を読む</a><a href="#principles">設計思想を見る</a><a href="#quality-lab">公開実装を見る</a></div></div></section>
 <section class="highlights" aria-label="主な実績と専門領域"><div><strong>2006<span>年〜</span></strong><p>開発経験のあるSET</p><small>業務システム、Web・ゲーム、バックエンド開発</small></div><div><strong>400<span>件以上</span></strong><p>E2E基盤の設計・技術リード</p><small>ClipLine：3〜4名のチームで手動テストを自動化</small></div><div><strong>8<span>時間</span> → 1<span>時間</span></strong><p>回帰テストの実行時間短縮</p><small>ClipLine：回帰テストの自動化</small></div></section>
-<nav class="sectionnav" aria-label="ページ内ナビゲーション"><a href="#journey">思考の変遷</a><a href="#clipline">実践事例</a><a href="#principles">設計思想</a><a href="#quality-lab">品質保証Lab</a><a href="#sample">公開コード</a><a href="#writing">技術発信</a></nav><section class="journey" id="journey"><div class="phase">01 / 経験と思考の変遷</div><h2>作業を自動化することから、作業そのものを減らすことへ</h2><p>最初の仕事は建築広告の3DCG制作でした。2006年に業務システムの開発に携わり、2009年からはWebサービスやゲームを開発してきました。</p><div class="turning-points" aria-label="思考の転換点"><section><small>01 / ClipLine</small><h3>手動作業を減らす</h3><p>自動化によって検証時間を短縮できた。</p></section><section><small>02 / Mico</small><h3>自動化が生む作業を見直す</h3><p>E2Eの実装・保守・調査に時間を使うことが増え、検証方法そのものに疑問を持った。</p></section><section><small>03 / wevnal</small><h3>保証の構造を設計する</h3><p>リスクと既存の保証を起点に、必要な検証を適切な層へ配置する。</p></section></div><figure class="scope"><figcaption>開発経験を土台に、設計する対象が広がってきた</figcaption><div class="scope-outer"><span class="scope-label">現在の視点</span><strong>品質保証の構造設計</strong><small>Risk / Contract・責務境界・CIの判定</small><div class="scope-middle"><strong>調査と修復の仕組み</strong><small>Evidence・失敗時の調査・再検証</small><div class="scope-inner"><strong>検証の自動化</strong><small>API・Integration・E2E</small><div class="scope-core"><strong>ソフトウェア開発・実装</strong><small>すべての経験の土台</small></div></div></div></div><p class="figure-note">役割を変えるたびに以前の技術を手放したのではなく、開発経験を生かしながら、検証や調査、保証の仕組みまで扱うようになりました。</p></figure><ol>
+
+<section id="video-introduction" class="video-intro" aria-labelledby="video-introduction-heading">
+  <div class="phase">VIDEO INTRODUCTION / TECHNICAL SHOWCASE</div>
+  <h2 id="video-introduction-heading">動画で見る職務経歴・技術思想</h2>
+  <p class="video-description">バックエンド開発からQuality Architect / SETへ。キャリアの変遷と、Risk / Contractを起点にした品質保証の設計、実務におけるシステム境界の検証、Quality Architecture Lab、AI駆動開発時代のEvidence Designを紹介します。</p>
+  <div class="video-intro-grid">
+    <div class="video-frame">
+      <iframe
+        src="https://www.youtube-nocookie.com/embed/0iSjvl-4Yp8?rel=0"
+        title="Engineering Quality by Design — 品質を、構造から設計する。"
+        loading="lazy"
+        referrerpolicy="strict-origin-when-cross-origin"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+        allowfullscreen></iframe>
+    </div>
+    <div class="video-copy">
+      <span class="section-label">Engineering Quality by Design</span>
+      <h3>品質を、構造から設計する。</h3>
+      <p>品質保証をテストの件数や担当者の注意力に依存させず、Risk・Contract・Test Strategy・Evidence・Quality Gateを一つの構造として設計する考え方を解説します。</p>
+      <ul class="video-topics" aria-label="動画の主な内容">
+        <li>Career Evolution</li>
+        <li>Risk-based Testing / Testing Trophy</li>
+        <li>Integration CI / Quality Gate</li>
+        <li>Quality Architecture Lab</li>
+        <li>AI-Driven Evidence Design</li>
+      </ul>
+      <div class="video-actions">
+        <a class="primary" href="https://youtu.be/0iSjvl-4Yp8" target="_blank" rel="noopener noreferrer">YouTubeで視聴する</a>
+      </div>
+      <div class="video-meta"><span>約9分32秒</span><span>1920 × 1080</span><span>日本語ナレーション</span></div>
+    </div>
+  </div>
+  <p class="video-print-link">動画：<a href="https://youtu.be/0iSjvl-4Yp8">Engineering Quality by Design — https://youtu.be/0iSjvl-4Yp8</a></p>
+</section>
+<nav class="sectionnav" aria-label="ページ内ナビゲーション"><a href="#video-introduction">動画紹介</a><a href="#journey">思考の変遷</a><a href="#clipline">実践事例</a><a href="#principles">設計思想</a><a href="#quality-lab">品質保証Lab</a><a href="#sample">公開コード</a><a href="#writing">技術発信</a></nav><section class="journey" id="journey"><div class="phase">01 / 経験と思考の変遷</div><h2>作業を自動化することから、作業そのものを減らすことへ</h2><p>最初の仕事は建築広告の3DCG制作でした。2006年に業務システムの開発に携わり、2009年からはWebサービスやゲームを開発してきました。</p><div class="turning-points" aria-label="思考の転換点"><section><small>01 / ClipLine</small><h3>手動作業を減らす</h3><p>自動化によって検証時間を短縮できた。</p></section><section><small>02 / Mico</small><h3>自動化が生む作業を見直す</h3><p>E2Eの実装・保守・調査に時間を使うことが増え、検証方法そのものに疑問を持った。</p></section><section><small>03 / wevnal</small><h3>保証の構造を設計する</h3><p>リスクと既存の保証を起点に、必要な検証を適切な層へ配置する。</p></section></div><figure class="scope"><figcaption>開発経験を土台に、設計する対象が広がってきた</figcaption><div class="scope-outer"><span class="scope-label">現在の視点</span><strong>品質保証の構造設計</strong><small>Risk / Contract・責務境界・CIの判定</small><div class="scope-middle"><strong>調査と修復の仕組み</strong><small>Evidence・失敗時の調査・再検証</small><div class="scope-inner"><strong>検証の自動化</strong><small>API・Integration・E2E</small><div class="scope-core"><strong>ソフトウェア開発・実装</strong><small>すべての経験の土台</small></div></div></div></div><p class="figure-note">役割を変えるたびに以前の技術を手放したのではなく、開発経験を生かしながら、検証や調査、保証の仕組みまで扱うようになりました。</p></figure><ol>
 <li><small>ClipLine</small><h3>自動化で手動検証の負担を減らす</h3><p>API開発を経て自動検証基盤を構築し、手動テスト400件以上をE2Eで自動化しました。回帰テストの所要時間は8時間から1時間に短縮。繰り返される作業を仕組みに置き換えることの価値を実感しました。</p><a href="#clipline">ClipLineの事例を読む</a></li>
 <li><small>Mico</small><h3>自動化しても、仕事が減るとは限らない</h3><p>ClipLineでの経験を生かしてE2E基盤を展開しました。しかし、テストの実装・保守・調査に時間を取られ、無駄な作業が増えることに疑問を持つようになりました。自動化を効率化するだけでなく、そもそも必要な検証は何かを考えるようになった時期です。</p><a href="#mico">Micoの事例を読む</a></li>
 <li><small>wevnal</small><h3>テストを作る前に、保証の構造を考える</h3><p>それまでの経験を踏まえ、守るべき振る舞いとリスク、既存テストの保証範囲から検証方法を選ぶようになりました。CIの判定自体も保証の対象として扱っています。</p><a href="#wevnal">wevnalの事例を読む</a></li></ol></section>
