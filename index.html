@@ -62,6 +62,8 @@ h1,h2,h3,h4{color:var(--navy);line-height:1.45;letter-spacing:.01em}h1{font-size
 .video-mode-status{margin:0 0 8px;font-size:.82rem;color:var(--muted)}
 .video-mode-status[hidden],.video-fallback[hidden],.video-playback-note[hidden]{display:none}
 .video-playback-note{margin:8px 0 0;font-size:.85rem;color:var(--muted)}
+.video-direct-link{margin:8px 0 0;font-size:.88rem;text-align:center}
+@media print{.video-direct-link{display:none}}
 .video-chapters summary{cursor:pointer;font-weight:650;min-height:44px;padding:6px 0}
 .video-copy{max-width:none}
 @media(max-width:1024px),(pointer:coarse){
@@ -70,7 +72,7 @@ h1,h2,h3,h4{color:var(--navy);line-height:1.45;letter-spacing:.01em}h1{font-size
   .video-player .video-frame,.video-player[data-format="portrait"] .video-frame{width:calc(100% + 16px);max-width:none;margin-inline:-8px}
   .video-format{gap:2px}
   .video-format button{padding-inline:8px}
-  .video-poster{padding:clamp(10px,3vw,24px);gap:4px}
+  .video-player .video-poster{padding:clamp(10px,3vw,24px);gap:4px}
   .video-player[data-format="landscape"] .video-play{width:44px;height:44px;margin:2px 0}
   .video-player[data-format="landscape"] .video-play::after{left:18px;top:13px;border-left-width:13px;border-top-width:9px;border-bottom-width:9px}
   .video-player[data-format="landscape"] .video-poster-title{font-size:clamp(15px,4vw,22px)}
@@ -123,7 +125,8 @@ h1,h2,h3,h4{color:var(--navy);line-height:1.45;letter-spacing:.01em}h1{font-size
       </div>
       <details class="video-chapters" aria-label="動画のチャプター" hidden><summary>チャプター（9章）</summary><ol data-video-chapters></ol></details>
       <p class="video-playback-note" data-video-playback-note role="status" hidden></p>
-      <p class="video-fallback" data-video-fallback role="status" hidden>動画を読み込めませんでした。再生ボタンから再試行するか、<a data-video-direct href="https://youtu.be/5BW_2yCli7I" target="_blank" rel="noopener noreferrer">YouTubeで直接視聴する</a>。</p>
+      <p class="video-fallback" data-video-fallback role="status" hidden>動画を読み込めませんでした。再生ボタンから再試行してください。</p>
+      <p class="video-direct-link"><a data-video-direct href="https://youtu.be/5BW_2yCli7I" target="_blank" rel="noopener noreferrer">YouTubeで直接視聴する</a></p>
     </div>
     <!-- Video settings. A format with "id": null is not offered (keep the current video until a new one is published and approved).
          "chapters": [{"title", "seconds"}] of the configured videos (landscape and portrait share one timeline); [] shows none. -->
@@ -274,7 +277,8 @@ if (missing.length) {
       try {
         const time = Number(player.getCurrentTime());
         const state = player.getPlayerState();
-        return {time:Number.isFinite(time)?time:lastKnown.time,playing:state===1||state===3||(state===-1&&intended.playing),exact:true};
+        const pending = state===-1 || state===5;
+        return {time:pending && time===0 ? lastKnown.time : (Number.isFinite(time)?time:lastKnown.time),playing:state===1||state===3||(pending&&intended.playing),exact:true};
       } catch (_) {}
     }
     return {time:lastKnown.time,playing:lastKnown.playing,exact:false};
@@ -324,12 +328,14 @@ if (missing.length) {
               if (token !== generation) return;
               player = e.target; ready = true; root.videoPlayer = e.target;
               if (intended.playing) { try { e.target.playVideo(); } catch (_) {} }
+              syncAuto();
             },
             onStateChange:e => {
               if (token !== generation) return;
               if ([0,1,2,3,5].includes(e.data)) {
                 lastKnown = snapshot();
-                intended.playing = e.data===1||e.data===3;
+                intended.playing = e.data===1||e.data===3||(e.data===5&&intended.playing);
+                if(e.data===1 && note.textContent==='再生ボタンを押して動画を開始してください。') tell('');
               }
             },
             onAutoplayBlocked:() => {
