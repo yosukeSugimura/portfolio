@@ -50,6 +50,29 @@ h1,h2,h3,h4{color:var(--navy);line-height:1.45;letter-spacing:.01em}h1{font-size
 @media(max-width:800px){.video-intro-grid{grid-template-columns:1fr}.video-copy{max-width:760px}}
 @media(max-width:600px){.video-intro{padding:22px 18px;margin:16px 0}.video-intro-grid{gap:18px}.video-topics{grid-template-columns:1fr}.video-intro{scroll-margin-top:16px}}
 @media print{.video-intro{box-shadow:none;break-inside:avoid}.video-frame,.video-actions{display:none}.video-print-link{display:block;font-size:10pt}.video-print-link a{overflow-wrap:anywhere}}
+/* Responsive video: one player at a time (a poster until the visitor plays), landscape or portrait. */
+.video-player{min-width:0}
+.video-format{display:inline-flex;gap:4px;padding:4px;margin:0 0 12px;border:1px solid var(--rule);border-radius:999px;background:#f8fafb}
+.video-format[hidden]{display:none}
+.video-format button{font:inherit;font-size:.84rem;font-weight:650;color:var(--muted);background:transparent;border:0;border-radius:999px;padding:6px 14px;min-height:36px;cursor:pointer}
+.video-format button[aria-pressed="true"]{background:var(--green);color:#fff}
+.video-format button:focus-visible,.video-poster:focus-visible{outline:3px solid #a56e28;outline-offset:3px}
+.video-player[data-format="portrait"] .video-frame{aspect-ratio:9/16;width:min(100%,calc(78vh * 9 / 16));margin-inline:auto}
+.video-poster{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;gap:8px;padding:clamp(18px,4vw,40px);background:linear-gradient(125deg,#172b3a 0%,#1a3543 62%,#20483f 100%);color:#fff;text-decoration:none}
+.video-poster-label{color:#a9e0cd;font-size:.8rem;font-weight:700;letter-spacing:.04em}
+.video-poster-title{font-size:clamp(18px,2.4vw,26px);font-weight:700;line-height:1.45}
+.video-poster-note{color:#d1e2e5;font-size:.78rem}
+.video-play{width:64px;height:64px;border-radius:50%;background:#fff;margin:8px 0;position:relative;box-shadow:0 6px 18px #0003}
+.video-play::after{content:"";position:absolute;left:26px;top:20px;border-left:18px solid var(--green);border-top:12px solid transparent;border-bottom:12px solid transparent}
+.video-poster:hover .video-play{transform:scale(1.04)}
+.video-fallback{margin:10px 0 0;font-size:.88rem;color:var(--ink)}
+.video-chapters{margin:12px 0 0}.video-chapters[hidden]{display:none}
+.video-chapters ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:6px}
+.video-chapters a{display:flex;gap:10px;align-items:baseline;padding:8px 10px;border:1px solid var(--rule);border-radius:8px;background:#f8fafb;color:var(--navy);text-decoration:none;font-size:.84rem;line-height:1.45;min-height:40px}
+.video-chapters a:hover{border-color:var(--green)}.video-chapters a:focus-visible{outline:3px solid #a56e28;outline-offset:2px}
+.video-chapters time{color:var(--green);font-weight:700;font-variant-numeric:tabular-nums;min-width:3.2em}
+@media print{.video-format,.video-player .video-frame,.video-fallback,.video-chapters{display:none}}
+
 
 /* Current practice and design process: preserve the existing portfolio palette. */
 .current-focus{margin:18px 0 28px}.focus-heading{display:flex;align-items:end;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:20px 0 12px}.focus-heading h2{font-size:clamp(20px,2.2vw,26px);margin:0}.focus-heading a{font-size:.88rem}.focus-grid,.value-grid{display:grid;gap:12px;grid-template-columns:repeat(2,minmax(0,1fr))}.focus-grid>div,.value-grid>section{min-width:0;background:var(--white);border:1px solid var(--rule);border-radius:12px;padding:18px 20px}.focus-grid strong{color:var(--green);font-size:1.02rem}.focus-grid p{font-weight:650;color:var(--navy);margin:4px 0}.focus-grid small,.career-evidence small{display:block;font-size:.83rem;color:var(--muted);line-height:1.65}.career-evidence{display:grid;grid-template-columns:auto repeat(3,minmax(0,1fr));gap:12px;align-items:center;border:1px solid var(--rule);border-radius:10px;background:#f8fafb;padding:14px 18px;margin-top:12px}.career-evidence .section-label{margin:0}.career-evidence strong{display:block;color:var(--navy);font-size:1.05rem}.value-grid{grid-template-columns:repeat(3,minmax(0,1fr));margin:16px 0}.value-grid h4{margin:4px 0 8px}.value-grid p{font-size:.9rem;margin:0}.design-steps{list-style:none;counter-reset:design-step;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;padding:0;margin:0}.design-steps li{counter-increment:design-step;background:#fff;border:1px solid var(--rule);border-radius:9px;padding:14px;min-width:0}.design-steps li::before{content:counter(design-step,decimal-leading-zero);display:block;color:var(--green);font-size:.8rem;font-weight:700;margin-bottom:4px}.design-steps strong,.design-steps small{display:block}.design-steps strong{color:var(--navy);line-height:1.5;font-size:.95rem}.design-steps small{color:var(--muted);font-size:.83rem;line-height:1.65;margin-top:6px}#recent-assurance{scroll-margin-top:88px}
@@ -65,15 +88,25 @@ h1,h2,h3,h4{color:var(--navy);line-height:1.45;letter-spacing:.01em}h1{font-size
   <h2 id="video-introduction-heading">動画で見る職務経歴・技術思想</h2>
   <p class="video-description">バックエンド開発からQuality Architect / SETへ。キャリアの変遷と、Risk / Contractを起点にした品質保証の設計、実務におけるシステム境界の検証、Quality Architecture Lab、AI駆動開発時代のEvidence Designを紹介します。</p>
   <div class="video-intro-grid">
-    <div class="video-frame">
-      <iframe
-        src="https://www.youtube-nocookie.com/embed/0iSjvl-4Yp8?rel=0"
-        title="Engineering Quality by Design — 品質を、構造から設計する。"
-        loading="lazy"
-        referrerpolicy="strict-origin-when-cross-origin"
-        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-        allowfullscreen></iframe>
+    <div class="video-player" data-video-player data-format="landscape">
+      <div class="video-format" role="group" aria-label="動画の形式" hidden>
+        <button type="button" data-format-choice="landscape" aria-pressed="true">横型 16:9</button>
+        <button type="button" data-format-choice="portrait" aria-pressed="false">縦型 9:16</button>
+      </div>
+      <div class="video-frame" data-video-frame>
+        <a class="video-poster" data-video-poster href="https://youtu.be/0iSjvl-4Yp8" target="_blank" rel="noopener noreferrer" aria-label="動画を再生する：Engineering Quality by Design（YouTube）">
+          <span class="video-poster-label">Engineering Quality by Design</span>
+          <span class="video-poster-title">品質を、構造から設計する。</span>
+          <span class="video-play" aria-hidden="true"></span>
+          <span class="video-poster-note">再生するとYouTubeのプレイヤーを読み込みます</span>
+        </a>
+      </div>
+      <nav class="video-chapters" aria-label="動画のチャプター" hidden><ol data-video-chapters></ol></nav>
+      <p class="video-fallback" data-video-fallback role="status" hidden>動画を読み込めませんでした。<a data-video-direct href="https://youtu.be/0iSjvl-4Yp8" target="_blank" rel="noopener noreferrer">YouTubeで直接視聴する</a></p>
     </div>
+    <!-- Video settings. A format with "id": null is not offered (keep the current video until a new one is published and approved).
+         "chapters": [{"title", "seconds"}] of the configured videos (landscape and portrait share one timeline); [] shows none. -->
+    <script type="application/json" id="video-config">{"title": "Engineering Quality by Design — 品質を、構造から設計する。", "landscape": {"id": "0iSjvl-4Yp8", "url": "https://youtu.be/0iSjvl-4Yp8"}, "portrait": {"id": null, "url": null}, "chapters": []}</script>
     <div class="video-copy">
       <span class="section-label">Engineering Quality by Design</span>
       <h3>品質を、構造から設計する。</h3>
@@ -141,4 +174,113 @@ h1,h2,h3,h4{color:var(--navy);line-height:1.45;letter-spacing:.01em}h1{font-size
 }</code></pre><p class="figure-note">表示例とサンプルは検証用PRの実行結果で、現在の品質状態ではありません。仕様は<a href="https://github.com/yosukeSugimura/quality-architecture-lab/blob/main/docs/reporting-contract.md#human--ai-interfacephase-52">Reporting Contract</a>にまとめています。</p></section><aside>検証範囲：Phase 4（2026年12月17日）は最終PRで141項目・9 Job成功、9 Artifactを独立照合。Phase 5（2026年12月20日）は表示の仕組みを加えたPRで167項目・11 Job成功。Phase 5.1（同日）はGitHub Actionsの画面だけで品質状態を確認できるようにしたPRで170項目・11 Job成功、12 Artifactを独立照合し、Reportをbyte単位で再現できることと、検証済みtreeとmainの一致を確認。Phase 5.2（2026年12月21日）は人向けとAI向けの出力を加えたPRで172項目・11 Job成功、12 Artifactを独立照合し、AI向けのai-context.jsonを含むReportをbyte単位で再現できることを確認。悪意あるPRによる検証基盤自体の改ざんへの完全な真正性保証、本番環境・負荷・ProductのUIの保証は対象外です。</aside><div class="hero-actions"><a class="primary" href="https://github.com/yosukeSugimura/quality-architecture-lab">設計・コード・Evidenceを読む</a><a href="https://github.com/yosukeSugimura/quality-architecture-lab/actions/runs/50656297541">最終CI結果</a><a href="https://github.com/yosukeSugimura/quality-architecture-lab/blob/main/docs/phase5.md">Quality Observability</a><a href="https://github.com/yosukeSugimura/quality-architecture-lab/blob/7c826c67e763b443323aa57a73314b2ed62d8d38/docs/phase4-d.md">Merge Contract</a><a href="https://github.com/yosukeSugimura/quality-architecture-lab/blob/7c826c67e763b443323aa57a73314b2ed62d8d38/docs/quality-audit.md">最終監査</a></div></article><article id="sample"><div class="phase">07 / 公開コード — 最小サンプル</div><h2>考え方を、実装で確かめる</h2><p>上記Labとは別に、Quality Gateの純粋な判定ロジックだけを短時間で理解するための独立サンプルも公開しています。勤務先のコードや内部仕様は使用していません。</p><div class="case-intro"><div class="case-stat"><strong>10<span>ケース</span></strong><small>判定ロジックの検証例</small></div><div><h3>Quality Gate の契約</h3><p>必須の結果がすべて揃い、成功した場合だけ通過させます。結果欠落、重複、スキップなどは停止として扱い、理由を返します。</p></div></div><pre><code>const missing = expected.filter(id =&gt; !seen.has(id));
 if (missing.length) {
   return { ok: false, reason: "missing-results", ids: missing };
-}</code></pre><p>判定は純粋関数で検証できるため、このサンプルにはE2Eを追加しません。CIでの結果収集や実行環境の保証は別の責務です。</p><p><a class="primary" href="https://github.com/yosukeSugimura/portfolio/tree/main/examples">設計と検証例をGitHubで読む</a></p></article><article id="writing"><div class="phase">08 / 技術発信</div><h2>技術発信</h2><p>権限判定を例に、テストが失敗した後の原因調査と再検証について書きました。<br><a href="https://qiita.com/y0us91/items/0d99ee357db7382a43b9">AI駆動開発のテストは、直すまでが仕事</a></p></article><article id="career-role"><div class="phase">09 / キャリアの志向</div><h2>希望する責務</h2><div class="pair"><section><span class="section-label">ROLE / IC</span><h3>技術専門職として設計・実装を担う</h3><p>Quality Architect / SETとして、品質保証構造の分析・設計・実装・継続改善を担当する技術専門職（IC）を志向します。</p></section><section><span class="section-label">ENGINEERING CULTURE</span><h3>専門性を尊重して協業する</h3><p>Evidenceに基づく技術議論、専門性の尊重、成果に基づく評価を重視します。開発・SRE・QA・Platformと責務を明確にして協業します。</p></section></div><p class="insight"><b>志向する役割の範囲</b>手動QA、E2E自動化専任、QA管理を主とするポジションではなく、開発組織の品質保証構造を設計・実装する役割を希望します。</p></article></main><footer><span>杉村 陽介 / Quality Architect・SET</span><nav aria-label="関連リンク"><a href="https://github.com/yosukeSugimura">GitHub</a><a href="https://qiita.com/y0us91">Qiita</a></nav></footer></body></html>
+}</code></pre><p>判定は純粋関数で検証できるため、このサンプルにはE2Eを追加しません。CIでの結果収集や実行環境の保証は別の責務です。</p><p><a class="primary" href="https://github.com/yosukeSugimura/portfolio/tree/main/examples">設計と検証例をGitHubで読む</a></p></article><article id="writing"><div class="phase">08 / 技術発信</div><h2>技術発信</h2><p>権限判定を例に、テストが失敗した後の原因調査と再検証について書きました。<br><a href="https://qiita.com/y0us91/items/0d99ee357db7382a43b9">AI駆動開発のテストは、直すまでが仕事</a></p></article><article id="career-role"><div class="phase">09 / キャリアの志向</div><h2>希望する責務</h2><div class="pair"><section><span class="section-label">ROLE / IC</span><h3>技術専門職として設計・実装を担う</h3><p>Quality Architect / SETとして、品質保証構造の分析・設計・実装・継続改善を担当する技術専門職（IC）を志向します。</p></section><section><span class="section-label">ENGINEERING CULTURE</span><h3>専門性を尊重して協業する</h3><p>Evidenceに基づく技術議論、専門性の尊重、成果に基づく評価を重視します。開発・SRE・QA・Platformと責務を明確にして協業します。</p></section></div><p class="insight"><b>志向する役割の範囲</b>手動QA、E2E自動化専任、QA管理を主とするポジションではなく、開発組織の品質保証構造を設計・実装する役割を希望します。</p></article></main><footer><span>杉村 陽介 / Quality Architect・SET</span><nav aria-label="関連リンク"><a href="https://github.com/yosukeSugimura">GitHub</a><a href="https://qiita.com/y0us91">Qiita</a></nav></footer><script>
+/*
+ * Responsive video (no framework). Contract:
+ * - The first format follows the viewport: portrait on a narrow portrait screen (orientation: portrait and
+ *   width < 768px), landscape otherwise. A format without a published id is never offered.
+ * - The visitor's choice wins and is kept for the session. Rotating the device never stops or reloads a
+ *   playing video; before playback, the poster follows the rotation unless the visitor has chosen.
+ * - Nothing from YouTube loads until the visitor presses play (one player only, no autoplay on load).
+ * - Switching format during playback keeps the position (the two versions share one timeline) and the state.
+ * - If the player cannot load, a direct link to the video is shown.
+ */
+(() => {
+  const root = document.querySelector('[data-video-player]');
+  const conf = JSON.parse(document.getElementById('video-config')?.textContent || '{}');
+  if (!root || !conf.landscape) return;
+  const formats = ['landscape', 'portrait'].filter((f) => conf[f] && conf[f].id);
+  if (!formats.length) return;
+  const frame = root.querySelector('[data-video-frame]');
+  const poster = root.querySelector('[data-video-poster]');
+  const toggle = root.querySelector('.video-format');
+  const fallback = root.querySelector('[data-video-fallback]');
+  const narrow = window.matchMedia('(orientation: portrait) and (max-width: 767px)');
+  const KEY = 'eqbd-video-format';
+  let chosen = null;
+  try { chosen = sessionStorage.getItem(KEY); } catch (e) { /* storage may be blocked */ }
+  if (!formats.includes(chosen)) chosen = null;
+  const auto = () => (narrow.matches && formats.includes('portrait') ? 'portrait' : formats[0]);
+  let format = chosen || auto();
+  let player = null, apiPromise = null;
+
+  const show = (f) => {
+    format = f;
+    root.dataset.format = f;
+    poster.href = conf[f].url;
+    root.querySelector('[data-video-direct]').href = conf[f].url;
+    toggle.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.formatChoice === f)));
+  };
+  const failed = () => { fallback.hidden = false; };
+  const loadApi = () => apiPromise || (apiPromise = new Promise((resolve, reject) => {
+    if (window.YT && window.YT.Player) return resolve(window.YT);
+    const timer = setTimeout(() => reject(new Error('timeout')), 10000);
+    const prev = window.onYouTubeIframeAPIReady;
+    window.onYouTubeIframeAPIReady = () => { clearTimeout(timer); if (prev) prev(); resolve(window.YT); };
+    const s = document.createElement('script');
+    s.src = 'https://www.youtube.com/iframe_api';
+    s.onerror = () => { clearTimeout(timer); reject(new Error('blocked')); };
+    document.head.appendChild(s);
+  }));
+  const mount = (f, start, play) => loadApi().then((YT) => {
+    const host = document.createElement('div');
+    frame.replaceChildren(host);
+    player = new YT.Player(host, {
+      host: 'https://www.youtube-nocookie.com',
+      videoId: conf[f].id,
+      playerVars: {rel: 0, playsinline: 1, start: Math.floor(start)},
+      events: {
+        onReady: (e) => { e.target.getIframe().title = conf.title || ''; root.videoPlayer = e.target; /* the current player, for checks */ if (play) e.target.playVideo(); },
+        onError: failed,
+      },
+    });
+  }).catch(failed);
+
+  poster.addEventListener('click', (e) => {
+    e.preventDefault();
+    poster.setAttribute('aria-busy', 'true');
+    mount(format, 0, true);
+  });
+  toggle.addEventListener('click', (e) => {
+    const f = e.target.closest('button')?.dataset.formatChoice;
+    if (!f || f === format || !formats.includes(f)) return;
+    chosen = f;
+    try { sessionStorage.setItem(KEY, f); } catch (err) { /* ignore */ }
+    if (!player) return showAndChapters(f);
+    let t = 0, playing = false;
+    try { t = player.getCurrentTime() || 0; playing = [1, 3].includes(player.getPlayerState()); } catch (err) { /* player not ready */ } // playing or buffering
+    try { player.destroy(); } catch (err) { /* ignore */ }
+    player = null;
+    showAndChapters(f);
+    mount(f, t, playing);
+  });
+  // Chapters: links to the time on YouTube (work without JavaScript); here they seek the player, or start it there.
+  const chapters = Array.isArray(conf.chapters) ? conf.chapters : [];
+  const list = root.querySelector('[data-video-chapters]');
+  const stamp = (t) => `${Math.floor(t / 60)}:${String(Math.floor(t % 60)).padStart(2, '0')}`;
+  const renderChapters = () => {
+    list.replaceChildren(...chapters.map((c) => {
+      const li = document.createElement('li'), a = document.createElement('a');
+      a.href = `${conf[format].url}${conf[format].url.includes('?') ? '&' : '?'}t=${c.seconds}`;
+      a.target = '_blank'; a.rel = 'noopener noreferrer'; a.dataset.seconds = String(c.seconds);
+      const tm = document.createElement('time'); tm.textContent = stamp(c.seconds); tm.dateTime = `PT${c.seconds}S`;
+      a.append(tm, document.createTextNode(c.title)); li.append(a); return li;
+    }));
+  };
+  if (chapters.length) {
+    root.querySelector('.video-chapters').hidden = false;
+    list.addEventListener('click', (e) => {
+      const a = e.target.closest('a[data-seconds]');
+      if (!a) return;
+      e.preventDefault();
+      const t = Number(a.dataset.seconds);
+      if (player && player.seekTo) { try { player.seekTo(t, true); player.playVideo(); return; } catch (err) { /* reload below */ } }
+      mount(format, t, true);
+    });
+  }
+  const showAndChapters = (f) => { show(f); if (chapters.length) renderChapters(); };
+  narrow.addEventListener('change', () => { if (!player && !chosen) showAndChapters(auto()); });
+  if (formats.length > 1) toggle.hidden = false;
+  showAndChapters(format);
+})();
+</script></body></html>
