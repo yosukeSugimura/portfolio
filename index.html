@@ -36,7 +36,7 @@ h1,h2,h3,h4{color:var(--navy);line-height:1.45;letter-spacing:.01em}h1{font-size
 /* Video introduction */
 .video-intro{background:#fff;border:1px solid var(--rule);border-radius:var(--radius);padding:clamp(24px,4.1vw,48px);margin:24px 0;box-shadow:0 2px 8px #172b3a05;scroll-margin-top:88px}
 .video-intro h2{margin:10px 0 12px}
-.video-intro-grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(280px,.8fr);gap:clamp(20px,3vw,36px);align-items:center}
+.video-intro-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(20px,3vw,36px);align-items:start}
 .video-frame{position:relative;width:100%;aspect-ratio:16/9;overflow:hidden;border:1px solid #263f4e;border-radius:12px;background:#101b2c;box-shadow:0 6px 18px #172b3a12}
 .video-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .video-copy h3{margin:8px 0 12px;color:var(--navy)}
@@ -52,12 +52,32 @@ h1,h2,h3,h4{color:var(--navy);line-height:1.45;letter-spacing:.01em}h1{font-size
 @media print{.video-intro{box-shadow:none;break-inside:avoid}.video-frame,.video-actions{display:none}.video-print-link{display:block;font-size:10pt}.video-print-link a{overflow-wrap:anywhere}}
 /* Responsive video: one player at a time (a poster until the visitor plays), landscape or portrait. */
 .video-player{min-width:0}
-.video-format{display:inline-flex;gap:4px;padding:4px;margin:0 0 12px;border:1px solid var(--rule);border-radius:999px;background:#f8fafb}
+.video-format{display:inline-flex;flex-wrap:wrap;gap:4px;padding:4px;margin:0 0 12px;border:1px solid var(--rule);border-radius:12px;background:#f8fafb;max-width:100%}
 .video-format[hidden]{display:none}
-.video-format button{font:inherit;font-size:.84rem;font-weight:650;color:var(--muted);background:transparent;border:0;border-radius:999px;padding:6px 14px;min-height:36px;cursor:pointer}
+.video-format button{font:inherit;font-size:.84rem;font-weight:650;color:var(--muted);background:transparent;border:0;border-radius:999px;padding:6px 12px;min-height:44px;cursor:pointer}
 .video-format button[aria-pressed="true"]{background:var(--green);color:#fff}
 .video-format button:focus-visible,.video-poster:focus-visible{outline:3px solid #a56e28;outline-offset:3px}
-.video-player[data-format="portrait"] .video-frame{aspect-ratio:9/16;width:min(100%,calc(78vh * 9 / 16));margin-inline:auto}
+.video-player[data-format="portrait"] .video-frame{aspect-ratio:9/16;width:100%;max-width:480px;margin-inline:auto}
+.video-player .video-frame iframe{display:block;max-width:100%;max-height:100%}
+.video-mode-status{margin:0 0 8px;font-size:.82rem;color:var(--muted)}
+.video-mode-status[hidden],.video-fallback[hidden],.video-playback-note[hidden]{display:none}
+.video-playback-note{margin:8px 0 0;font-size:.85rem;color:var(--muted)}
+.video-direct-link{margin:8px 0 0;font-size:.88rem;text-align:center}
+@media print{.video-direct-link{display:none}}
+.video-chapters summary{cursor:pointer;font-weight:650;min-height:44px;padding:6px 0}
+.video-copy{max-width:none}
+@media(max-width:1024px),(pointer:coarse){
+  .video-intro{margin-inline:calc(4px - clamp(16px,4.5vw,64px));padding-inline:12px}
+  .video-intro-grid{grid-template-columns:minmax(0,1fr)}
+  .video-player .video-frame,.video-player[data-format="portrait"] .video-frame{width:calc(100% + 16px);max-width:none;margin-inline:-8px}
+  .video-format{gap:2px}
+  .video-format button{padding-inline:8px}
+  .video-player .video-poster{padding:clamp(10px,3vw,24px);gap:4px}
+  .video-player[data-format="landscape"] .video-play{width:44px;height:44px;margin:2px 0}
+  .video-player[data-format="landscape"] .video-play::after{left:18px;top:13px;border-left-width:13px;border-top-width:9px;border-bottom-width:9px}
+  .video-player[data-format="landscape"] .video-poster-title{font-size:clamp(15px,4vw,22px)}
+}
+@media print{.video-mode-status,.video-playback-note{display:none}.video-intro{margin-inline:0;padding-inline:0}}
 .video-poster{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;gap:8px;padding:clamp(18px,4vw,40px);background:linear-gradient(125deg,#172b3a 0%,#1a3543 62%,#20483f 100%);color:#fff;text-decoration:none}
 .video-poster-label{color:#a9e0cd;font-size:.8rem;font-weight:700;letter-spacing:.04em}
 .video-poster-title{font-size:clamp(18px,2.4vw,26px);font-weight:700;line-height:1.45}
@@ -67,7 +87,7 @@ h1,h2,h3,h4{color:var(--navy);line-height:1.45;letter-spacing:.01em}h1{font-size
 .video-poster:hover .video-play{transform:scale(1.04)}
 .video-fallback{margin:10px 0 0;font-size:.88rem;color:var(--ink)}
 .video-chapters{margin:12px 0 0}.video-chapters[hidden]{display:none}
-.video-chapters ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:6px}
+.video-chapters ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr));gap:6px}
 .video-chapters a{display:flex;gap:10px;align-items:baseline;padding:8px 10px;border:1px solid var(--rule);border-radius:8px;background:#f8fafb;color:var(--navy);text-decoration:none;font-size:.84rem;line-height:1.45;min-height:40px}
 .video-chapters a:hover{border-color:var(--green)}.video-chapters a:focus-visible{outline:3px solid #a56e28;outline-offset:2px}
 .video-chapters time{color:var(--green);font-weight:700;font-variant-numeric:tabular-nums;min-width:3.2em}
@@ -90,9 +110,11 @@ h1,h2,h3,h4{color:var(--navy);line-height:1.45;letter-spacing:.01em}h1{font-size
   <div class="video-intro-grid">
     <div class="video-player" data-video-player data-format="landscape">
       <div class="video-format" role="group" aria-label="動画の形式" hidden>
-        <button type="button" data-format-choice="landscape" aria-pressed="true">横型 16:9</button>
+        <button type="button" data-format-choice="auto" aria-pressed="true">自動</button>
+        <button type="button" data-format-choice="landscape" aria-pressed="false">横型 16:9</button>
         <button type="button" data-format-choice="portrait" aria-pressed="false">縦型 9:16</button>
       </div>
+      <p class="video-mode-status" data-video-mode-status aria-live="polite" hidden></p>
       <div class="video-frame" data-video-frame>
         <a class="video-poster" data-video-poster href="https://youtu.be/5BW_2yCli7I" target="_blank" rel="noopener noreferrer" aria-label="動画を再生する：Engineering Quality by Design（YouTube）">
           <span class="video-poster-label">Engineering Quality by Design</span>
@@ -101,8 +123,10 @@ h1,h2,h3,h4{color:var(--navy);line-height:1.45;letter-spacing:.01em}h1{font-size
           <span class="video-poster-note">再生するとYouTubeのプレイヤーを読み込みます</span>
         </a>
       </div>
-      <nav class="video-chapters" aria-label="動画のチャプター" hidden><ol data-video-chapters></ol></nav>
-      <p class="video-fallback" data-video-fallback role="status" hidden>動画を読み込めませんでした。<a data-video-direct href="https://youtu.be/5BW_2yCli7I" target="_blank" rel="noopener noreferrer">YouTubeで直接視聴する</a></p>
+      <details class="video-chapters" aria-label="動画のチャプター" hidden><summary>チャプター（9章）</summary><ol data-video-chapters></ol></details>
+      <p class="video-playback-note" data-video-playback-note role="status" hidden></p>
+      <p class="video-fallback" data-video-fallback role="status" hidden>動画を読み込めませんでした。再生ボタンから再試行してください。</p>
+      <p class="video-direct-link"><a data-video-direct href="https://youtu.be/5BW_2yCli7I" target="_blank" rel="noopener noreferrer">YouTubeで直接視聴する</a></p>
     </div>
     <!-- Video settings. A format with "id": null is not offered (keep the current video until a new one is published and approved).
          "chapters": [{"title", "seconds"}] of the configured videos (landscape and portrait share one timeline); [] shows none. -->
@@ -175,112 +199,203 @@ h1,h2,h3,h4{color:var(--navy);line-height:1.45;letter-spacing:.01em}h1{font-size
 if (missing.length) {
   return { ok: false, reason: "missing-results", ids: missing };
 }</code></pre><p>判定は純粋関数で検証できるため、このサンプルにはE2Eを追加しません。CIでの結果収集や実行環境の保証は別の責務です。</p><p><a class="primary" href="https://github.com/yosukeSugimura/portfolio/tree/main/examples">設計と検証例をGitHubで読む</a></p></article><article id="writing"><div class="phase">08 / 技術発信</div><h2>技術発信</h2><p>権限判定を例に、テストが失敗した後の原因調査と再検証について書きました。<br><a href="https://qiita.com/y0us91/items/0d99ee357db7382a43b9">AI駆動開発のテストは、直すまでが仕事</a></p></article><article id="career-role"><div class="phase">09 / キャリアの志向</div><h2>希望する責務</h2><div class="pair"><section><span class="section-label">ROLE / IC</span><h3>技術専門職として設計・実装を担う</h3><p>Quality Architect / SETとして、品質保証構造の分析・設計・実装・継続改善を担当する技術専門職（IC）を志向します。</p></section><section><span class="section-label">ENGINEERING CULTURE</span><h3>専門性を尊重して協業する</h3><p>Evidenceに基づく技術議論、専門性の尊重、成果に基づく評価を重視します。開発・SRE・QA・Platformと責務を明確にして協業します。</p></section></div><p class="insight"><b>志向する役割の範囲</b>手動QA、E2E自動化専任、QA管理を主とするポジションではなく、開発組織の品質保証構造を設計・実装する役割を希望します。</p></article></main><footer><span>杉村 陽介 / Quality Architect・SET</span><nav aria-label="関連リンク"><a href="https://github.com/yosukeSugimura">GitHub</a><a href="https://qiita.com/y0us91">Qiita</a></nav></footer><script>
-/*
- * Responsive video (no framework). Contract:
- * - The first format follows the viewport: portrait on a narrow portrait screen (orientation: portrait and
- *   width < 768px), landscape otherwise. A format without a published id is never offered.
- * - The visitor's choice wins and is kept for the session. Rotating the device never stops or reloads a
- *   playing video; before playback, the poster follows the rotation unless the visitor has chosen.
- * - Nothing from YouTube loads until the visitor presses play (one player only, no autoplay on load).
- * - Switching format during playback keeps the position (the two versions share one timeline) and the state.
- * - If the player cannot load, a direct link to the video is shown.
- */
-(() => {
+/* Responsive video: adaptive format, one native iframe, optional API, retry and direct-link fallback. */
+(function initResponsiveVideo(document, window) {
   const root = document.querySelector('[data-video-player]');
   const conf = JSON.parse(document.getElementById('video-config')?.textContent || '{}');
   if (!root || !conf.landscape) return;
-  const formats = ['landscape', 'portrait'].filter((f) => conf[f] && conf[f].id);
+  const formats = ['landscape','portrait'].filter(f => conf[f]?.id);
   if (!formats.length) return;
   const frame = root.querySelector('[data-video-frame]');
   const poster = root.querySelector('[data-video-poster]');
   const toggle = root.querySelector('.video-format');
   const fallback = root.querySelector('[data-video-fallback]');
-  const narrow = window.matchMedia('(orientation: portrait) and (max-width: 767px)');
-  const KEY = 'eqbd-video-format';
-  let chosen = null;
-  try { chosen = sessionStorage.getItem(KEY); } catch (e) { /* storage may be blocked */ }
-  if (!formats.includes(chosen)) chosen = null;
-  const auto = () => (narrow.matches && formats.includes('portrait') ? 'portrait' : formats[0]);
-  let format = chosen || auto();
-  let player = null, apiPromise = null;
-
-  const show = (f) => {
-    format = f;
-    root.dataset.format = f;
-    poster.href = conf[f].url;
-    root.querySelector('[data-video-direct]').href = conf[f].url;
-    toggle.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.formatChoice === f)));
-  };
-  const failed = () => { fallback.hidden = false; };
-  const loadApi = () => apiPromise || (apiPromise = new Promise((resolve, reject) => {
-    if (window.YT && window.YT.Player) return resolve(window.YT);
-    const timer = setTimeout(() => reject(new Error('timeout')), 10000);
-    const prev = window.onYouTubeIframeAPIReady;
-    window.onYouTubeIframeAPIReady = () => { clearTimeout(timer); if (prev) prev(); resolve(window.YT); };
-    const s = document.createElement('script');
-    s.src = 'https://www.youtube.com/iframe_api';
-    s.onerror = () => { clearTimeout(timer); reject(new Error('blocked')); };
-    document.head.appendChild(s);
-  }));
-  const mount = (f, start, play) => loadApi().then((YT) => {
-    const host = document.createElement('div');
-    frame.replaceChildren(host);
-    player = new YT.Player(host, {
-      host: 'https://www.youtube-nocookie.com',
-      videoId: conf[f].id,
-      playerVars: {rel: 0, playsinline: 1, start: Math.floor(start)},
-      events: {
-        onReady: (e) => { e.target.getIframe().title = conf.title || ''; root.videoPlayer = e.target; /* the current player, for checks */ if (play) e.target.playVideo(); },
-        onError: failed,
-      },
-    });
-  }).catch(failed);
-
-  poster.addEventListener('click', (e) => {
-    e.preventDefault();
-    poster.setAttribute('aria-busy', 'true');
-    mount(format, 0, true);
-  });
-  toggle.addEventListener('click', (e) => {
-    const f = e.target.closest('button')?.dataset.formatChoice;
-    if (!f || f === format || !formats.includes(f)) return;
-    chosen = f;
-    try { sessionStorage.setItem(KEY, f); } catch (err) { /* ignore */ }
-    if (!player) return showAndChapters(f);
-    let t = 0, playing = false;
-    try { t = player.getCurrentTime() || 0; playing = [1, 3].includes(player.getPlayerState()); } catch (err) { /* player not ready */ } // playing or buffering
-    try { player.destroy(); } catch (err) { /* ignore */ }
-    player = null;
-    showAndChapters(f);
-    mount(f, t, playing);
-  });
-  // Chapters: links to the time on YouTube (work without JavaScript); here they seek the player, or start it there.
+  const note = root.querySelector('[data-video-playback-note]');
+  const status = root.querySelector('[data-video-mode-status]');
   const chapters = Array.isArray(conf.chapters) ? conf.chapters : [];
   const list = root.querySelector('[data-video-chapters]');
-  const stamp = (t) => `${Math.floor(t / 60)}:${String(Math.floor(t % 60)).padStart(2, '0')}`;
-  const renderChapters = () => {
-    list.replaceChildren(...chapters.map((c) => {
-      const li = document.createElement('li'), a = document.createElement('a');
-      a.href = `${conf[format].url}${conf[format].url.includes('?') ? '&' : '?'}t=${c.seconds}`;
+  const portraitView = window.matchMedia('(orientation: portrait) and (max-width: 767px), (orientation: portrait) and (pointer: coarse)');
+  const KEY = 'eqbd-video-mode-v2';
+  let mode = 'auto';
+  try { const value = window.sessionStorage.getItem(KEY); if (formats.includes(value)) mode = value; } catch (_) {}
+  const automatic = () => portraitView.matches && formats.includes('portrait') ? 'portrait' : formats[0];
+  let format = mode === 'auto' ? automatic() : mode;
+  let player = null, iframe = null, ready = false, generation = 0, apiPromise = null;
+  let intended = {time:0, playing:false}, lastKnown = {time:0, playing:false};
+  const label = f => f === 'portrait' ? '縦型 9:16' : '横型 16:9';
+  const tell = message => { note.textContent = message; note.hidden = !message; };
+  const stamp = t => `${Math.floor(t/60)}:${String(Math.floor(t%60)).padStart(2,'0')}`;
+  function renderChapters() {
+    if (!chapters.length) return;
+    list.replaceChildren(...chapters.map(c => {
+      const li = document.createElement('li'), a = document.createElement('a'), tm = document.createElement('time');
+      a.href = `${conf[format].url}${conf[format].url.includes('?')?'&':'?'}t=${c.seconds}`;
       a.target = '_blank'; a.rel = 'noopener noreferrer'; a.dataset.seconds = String(c.seconds);
-      const tm = document.createElement('time'); tm.textContent = stamp(c.seconds); tm.dateTime = `PT${c.seconds}S`;
-      a.append(tm, document.createTextNode(c.title)); li.append(a); return li;
+      tm.textContent = stamp(c.seconds); tm.dateTime = `PT${c.seconds}S`;
+      a.append(tm,document.createTextNode(c.title)); li.append(a); return li;
     }));
-  };
-  if (chapters.length) {
-    root.querySelector('.video-chapters').hidden = false;
-    list.addEventListener('click', (e) => {
-      const a = e.target.closest('a[data-seconds]');
-      if (!a) return;
-      e.preventDefault();
-      const t = Number(a.dataset.seconds);
-      if (player && player.seekTo) { try { player.seekTo(t, true); player.playVideo(); return; } catch (err) { /* reload below */ } }
-      mount(format, t, true);
+  }
+  function show(f) {
+    format = f; root.dataset.format = f;
+    poster.href = conf[f].url;
+    root.querySelector('[data-video-direct]').href = conf[f].url;
+    toggle.querySelectorAll('button').forEach(b => {
+      const v = b.dataset.formatChoice;
+      b.hidden = v !== 'auto' && !formats.includes(v);
+      b.setAttribute('aria-pressed',String(v === mode));
+    });
+    status.textContent = mode === 'auto' ? `自動選択：${label(f)}` : `選択中：${label(f)}`;
+    status.hidden = false;
+    renderChapters();
+  }
+  function loadApi() {
+    if (window.YT?.Player) return Promise.resolve(window.YT);
+    if (apiPromise) return apiPromise;
+    apiPromise = new Promise((resolve,reject) => {
+      const previous = window.onYouTubeIframeAPIReady;
+      const script = document.createElement('script');
+      const cleanup = () => {
+        window.clearTimeout(timer);
+        if (window.onYouTubeIframeAPIReady === callback) window.onYouTubeIframeAPIReady = previous;
+      };
+      const fail = () => { cleanup(); script.remove(); reject(new Error('YouTube API unavailable')); };
+      const callback = () => {
+        cleanup();
+        try { if (typeof previous === 'function') previous(); } catch (_) {}
+        if (window.YT?.Player) resolve(window.YT); else reject(new Error('YouTube API unavailable'));
+      };
+      const timer = window.setTimeout(fail,10000);
+      window.onYouTubeIframeAPIReady = callback;
+      script.src = 'https://www.youtube.com/iframe_api';
+      script.async = true; script.onerror = fail;
+      document.head.appendChild(script);
+    }).catch(err => { apiPromise = null; throw err; });
+    return apiPromise;
+  }
+  function snapshot() {
+    if (player && ready) {
+      try {
+        const time = Number(player.getCurrentTime());
+        const state = player.getPlayerState();
+        const pending = state===-1 || state===5;
+        return {time:pending && time===0 ? lastKnown.time : (Number.isFinite(time)?time:lastKnown.time),playing:state===1||state===3||(pending&&intended.playing),exact:true};
+      } catch (_) {}
+    }
+    return {time:lastKnown.time,playing:lastKnown.playing,exact:false};
+  }
+  function destroy() {
+    generation++;
+    const old = player;
+    player = null; ready = false; iframe = null; root.videoPlayer = null;
+    try { old?.destroy(); } catch (_) {}
+    frame.replaceChildren();
+  }
+  function failPlayback(token) {
+    if (token !== generation) return;
+    const saved = snapshot();
+    destroy();
+    intended = lastKnown = {time:saved.time,playing:false};
+    frame.replaceChildren(poster);
+    poster.removeAttribute('aria-busy');
+    fallback.hidden = false;
+    tell('');
+  }
+  function mount(f, start, play, preserveWarning=false) {
+    destroy();
+    const token = generation;
+    const seconds = Math.max(0,Math.floor(Number(start)||0));
+    intended = lastKnown = {time:seconds,playing:!!play};
+    fallback.hidden = true;
+    tell(preserveWarning ? '再生位置を取得できなかったため、最後に確認できた位置から再生します。' : '');
+    const element = document.createElement('iframe');
+    const origin = encodeURIComponent(window.location.origin);
+    element.title = `${conf.title || 'Engineering Quality by Design'}（${label(f)}）`;
+    element.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(conf[f].id)}?enablejsapi=1&origin=${origin}&playsinline=1&rel=0&autoplay=${play?1:0}&start=${seconds}`;
+    element.referrerPolicy = 'strict-origin-when-cross-origin';
+    element.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen';
+    element.allowFullscreen = true;
+    iframe = element;
+    element.addEventListener('error',() => failPlayback(token));
+    // Create the native player directly in the click handler. The API is an optional enhancement,
+    // so an unavailable control script does not prevent normal embedded playback.
+    frame.replaceChildren(element);
+    loadApi().then(YT => {
+      if (token !== generation || iframe !== element) return;
+      try {
+        player = new YT.Player(element,{
+          events:{
+            onReady:e => {
+              if (token !== generation) return;
+              player = e.target; ready = true; root.videoPlayer = e.target;
+              if (intended.playing) { try { e.target.playVideo(); } catch (_) {} }
+              syncAuto();
+            },
+            onStateChange:e => {
+              if (token !== generation) return;
+              if ([0,1,2,3,5].includes(e.data)) {
+                lastKnown = snapshot();
+                intended.playing = e.data===1||e.data===3||(e.data===5&&intended.playing);
+                if(e.data===1 && note.textContent==='再生ボタンを押して動画を開始してください。') tell('');
+              }
+            },
+            onAutoplayBlocked:() => {
+              if (token !== generation) return;
+              intended.playing=false; lastKnown.playing=false;
+              tell('再生ボタンを押して動画を開始してください。');
+            },
+            onError:() => failPlayback(token)
+          }
+        });
+      } catch (_) { if (token === generation) tell('プレイヤーの操作連携が利用できません。動画内の操作ボタンを使用してください。'); }
+    }).catch(() => {
+      if (token === generation) tell('プレイヤーの操作連携が利用できません。動画内の操作ボタンを使用するか、YouTubeで直接視聴してください。');
     });
   }
-  const showAndChapters = (f) => { show(f); if (chapters.length) renderChapters(); };
-  narrow.addEventListener('change', () => { if (!player && !chosen) showAndChapters(auto()); });
-  if (formats.length > 1) toggle.hidden = false;
-  showAndChapters(format);
-})();
+  function select(f) {
+    if (f === format) { show(f); return; }
+    const active = !!iframe;
+    const saved = active ? snapshot() : null;
+    show(f);
+    if (active) mount(f,saved.time,saved.playing,!saved.exact);
+  }
+  function syncAuto() {
+    if (mode !== 'auto' || document.fullscreenElement || document.webkitFullscreenElement) return;
+    // Do not discard an active video's position if the optional API is unavailable.
+    if (iframe && !ready && automatic() !== format) {
+      tell('自動切り替えに必要な再生位置を取得できません。形式ボタンで切り替えられます。');
+      return;
+    }
+    select(automatic());
+  }
+  poster.addEventListener('click',e => {
+    if (e.metaKey||e.ctrlKey||e.shiftKey||e.altKey) return;
+    e.preventDefault(); mount(format,lastKnown.time,true);
+  });
+  toggle.addEventListener('click',e => {
+    const requested = e.target.closest('button')?.dataset.formatChoice;
+    if (requested !== 'auto' && !formats.includes(requested)) return;
+    mode = requested;
+    try { window.sessionStorage.setItem(KEY,mode); } catch (_) {}
+    select(mode==='auto'?automatic():mode);
+  });
+  if (chapters.length) {
+    root.querySelector('.video-chapters').hidden=false;
+    list.addEventListener('click',e => {
+      const a=e.target.closest('a[data-seconds]');
+      if (!a || e.metaKey||e.ctrlKey||e.shiftKey||e.altKey) return;
+      e.preventDefault();
+      const t=Number(a.dataset.seconds);
+      if (player && ready) {
+        try { player.seekTo(t,true); player.playVideo(); intended={time:t,playing:true}; return; } catch (_) {}
+      }
+      mount(format,t,true);
+    });
+  }
+  if (portraitView.addEventListener) portraitView.addEventListener('change',syncAuto);
+  else portraitView.addListener(syncAuto);
+  document.addEventListener('fullscreenchange',syncAuto);
+  document.addEventListener('webkitfullscreenchange',syncAuto);
+  if (formats.length>1) toggle.hidden=false;
+  show(format);
+})(document,window);
 </script></body></html>
